@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steve, Frank, and Ryan</title>
+  <meta name="description" content="Chicken daddies, plant daddies, cat daddies, actual daddies.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐔</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbf6ec;
+      --ink: #2b211a;
+      --muted: #7a6a5c;
+      --comb: #c8452c;
+      --yolk: #f2b632;
+      --radius: 14px;
+      --gap: clamp(0.75rem, 2vw, 1.25rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+
+    .wrap {
+      width: min(1100px, 100% - 2 * clamp(1rem, 4vw, 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      padding-block: clamp(3rem, 10vw, 6rem) clamp(2rem, 6vw, 3.5rem);
+      text-align: center;
+    }
+
+    h1, h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    h1 { font-size: clamp(2.5rem, 8vw, 5rem); }
+
+    h1 .amp { color: var(--comb); font-style: italic; font-weight: 400; }
+
+    .roles {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 0.6rem;
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 0;
+    }
+
+    .roles li {
+      background: #fff;
+      border: 1px solid #eadfcd;
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .roles li::before { margin-right: 0.35em; }
+    .roles li:nth-child(1)::before { content: "🐔"; }
+    .roles li:nth-child(2)::before { content: "🪴"; }
+    .roles li:nth-child(3)::before { content: "🐈"; }
+    .roles li:nth-child(4)::before { content: "👶"; }
+
+    blockquote {
+      margin: clamp(2rem, 6vw, 3rem) auto 0;
+      max-width: 32ch;
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+      line-height: 1.3;
+      color: var(--muted);
+    }
+
+    blockquote p { margin: 0; }
+    blockquote p::before { content: "\201C"; color: var(--yolk); }
+    blockquote p::after { content: "\201D"; color: var(--yolk); }
+
+    /* Photos */
+    main { padding-bottom: clamp(3rem, 8vw, 5rem); }
+
+    section + section { margin-top: clamp(3rem, 8vw, 5rem); }
+
+    h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(to right, var(--yolk), transparent);
+    }
+
+    figure { margin: 0; }
+
+    .photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius);
+      background: #efe6d6;
+    }
+
+    .group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--gap);
+    }
+
+    .group img { aspect-ratio: 3 / 2; }
+
+    .person {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+
+    .person img { aspect-ratio: 3 / 4; }
+
+    /* On small screens: stack group shots, swipe through individual shots */
+    @media (max-width: 640px) {
+      .group { grid-template-columns: 1fr; }
+
+      .person {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 78%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        /* bleed to the screen edges so the next photo peeks in */
+        margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem));
+        padding-inline: clamp(1rem, 4vw, 2.5rem);
+        scroll-padding-inline: clamp(1rem, 4vw, 2.5rem);
+      }
+
+      .person::-webkit-scrollbar { display: none; }
+      .person figure { scroll-snap-align: start; }
+    }
+
+    footer {
+      text-align: center;
+      padding-bottom: 2.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Steve, Frank, <span class="amp">and</span> Ryan</h1>
+    <ul class="roles" aria-label="What we are">
+      <li>Chicken daddies</li>
+      <li>Plant daddies</li>
+      <li>Cat daddies</li>
+      <li>Actual daddies</li>
+    </ul>
+    <blockquote>
+      <p>We're not poly, we just love chickens…together</p>
+    </blockquote>
+  </header>
+
+  <main class="wrap">
+    <section aria-label="The three of us">
+      <div class="photos group">
+        <figure><img src="images/group-1.webp" width="1508" height="991" alt="Steve, Frank, and Ryan in flannel shirts, each holding a chicken in front of a garland-trimmed coop"></figure>
+        <figure><img src="images/group-2.webp" width="971" height="655" alt="Steve, Frank, and Ryan with their arms around each other, each holding a chicken"></figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="steve">
+      <h2 id="steve">Steve</h2>
+      <div class="photos person">
+        <figure><img src="images/steve-1.webp" width="1200" height="1600" loading="lazy" alt="Steve covered in turtle hand puppets"></figure>
+        <figure><img src="images/steve-2.webp" width="1200" height="1600" loading="lazy" alt="Steve hugging a giant redwood tree"></figure>
+        <figure><img src="images/steve-3.webp" width="1280" height="1600" loading="lazy" alt="Steve balancing on one hand on a tree stump, legs in the air"></figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="frank">
+      <h2 id="frank">Frank</h2>
+      <div class="photos person">
+        <figure><img src="images/frank-1.webp" width="1200" height="1600" loading="lazy" alt="Frank relaxing with a coffee mug and a cat among houseplants"></figure>
+        <figure><img src="images/frank-2.webp" width="1200" height="1600" loading="lazy" alt="Frank holding a lit sparkler at dusk"></figure>
+        <figure><img src="images/frank-3.webp" width="1200" height="1600" loading="lazy" alt="Frank napping with a cat curled up on his chest"></figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="ryan">
+      <h2 id="ryan">Ryan</h2>
+      <div class="photos person">
+        <figure><img src="images/ryan-1.webp" width="1600" height="1200" loading="lazy" alt="Ryan peeking over a car seat under a sparkly party banner"></figure>
+        <figure><img src="images/ryan-2.webp" width="1200" height="1600" loading="lazy" alt="Ryan in a yellow hat and green sunglasses, arms up"></figure>
+        <figure><img src="images/ryan-3.webp" width="1200" height="1600" loading="lazy" alt="Ryan outdoors holding a chicken"></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Cluck cluck.</p>
+  </footer>
+</body>
+</html>
